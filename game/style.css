@@ -1,0 +1,47 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0d0b14;
+  color: #c9bfa8;
+  font-family: Georgia, 'Times New Roman', serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: absolute;
+  inset: 0 0 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#screen {
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 10;
+  cursor: none;
+  image-rendering: auto;
+  box-shadow: 0 0 60px rgba(255, 170, 60, 0.12);
+}
+
+#keys {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  margin: 0;
+  line-height: 28px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #8a7f6c;
+}
+
+body.shot #keys {
+  display: none;
+}
+
+body.shot #stage {
+  inset: 0;
+}
