@@ -78,6 +78,9 @@ function drawBack(ctx, t) {
   fillRound(ctx, 1040, 470, 140, 70, 6, '#b5583a');
   fillRound(ctx, 1080, 456, 60, 16, 6, '#8a3f36');
   if (flag('toolboxOpen') && !flag('wrenchTaken')) fillRound(ctx, 1060, 474, 70, 10, 4, PAL.steelLite);
+  // a dead gull feather by the toolbox, white against the deck
+  fillPoly(ctx, [[1200, 540], [1230, 516], [1236, 540], [1214, 548]], '#efefef');
+  line(ctx, 1214, 548, 1224, 522, '#9ea4b0', 2);
 }
 
 function actors(t) {
@@ -138,6 +141,26 @@ function spots() {
     id: 'mast', name: 'WKND mast', shape: { x: 800, y: 20, w: 120, h: 340 }, at: [880, 560], kind: 'look',
     look: () => approach(at('mast'), j(flag('onAir') ? 'Singing. Eighty-eight point one, all the way to the harbour.' : 'Eighty metres of lattice and one blinking red light. Our whole voice goes up this.')),
     use: () => approach(at('mast'), j('I am not climbing it. The clamp is low enough to reach.')),
+  });
+  list.push({
+    id: 'town', name: 'sleeping town', shape: { x: 220, y: 400, w: 330, h: 60 }, at: [400, 560], kind: 'look',
+    look: () => approach(at('town'), j('The whole town below, one lit window at a time. Mrs. Ines on Elm, the bakery van driver on his run, Dex somewhere on Route 9 — all of them listening to nothing right now, because of me.')),
+    use: () => approach(at('town'), j('I lean on the parapet for one breath. The town is patient. The town has always been patient. Then I get back to work.')),
+  });
+  list.push({
+    id: 'stars', name: 'night sky', shape: { x: 0, y: 0, w: 500, h: 180 }, at: [250, 560], kind: 'look',
+    look: () => approach(at('stars'), j('Ninety stars and one blinking mast light. Teo used to say the mast was the ninety-first star — the one that talked back.')),
+    use: () => approach(at('stars'), j('I count to ten, the way Teo taught me, and the sky does not hurry. Neither do I.')),
+  });
+  list.push({
+    id: 'hut', name: 'roof door hut', shape: { x: 40, y: 300, w: 170, h: 200 }, at: [130, 560], kind: 'look',
+    look: () => approach(at('hut'), j('The roof door hut, where Teo kept his toolbox and his thermos. The door sticks in the rain, and the rain never asks permission.')),
+    use: () => approach(at('hut'), j('It is just a hut. The toolbox is what matters, and it is already out on the deck.')),
+  });
+  list.push({
+    id: 'feather', name: 'gull feather', shape: { x: 1196, y: 510, w: 44, h: 42 }, at: [1218, 560], kind: 'look',
+    look: () => approach(at('feather'), j('A gull feather by the toolbox, white against the deck. The gull has been here longer than I have, and it is not leaving first.')),
+    use: () => approach(at('feather'), j('I leave it. Some evidence you do not bag.')),
   });
   return list;
 }

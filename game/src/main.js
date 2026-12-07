@@ -1,19 +1,21 @@
 // DEAD AIR — boot and frame loop. Draws the room, its people and Juno in depth order, the
 // hotspot markers, the dialogue line, the HUD and the cursor; routes clicks and keys.
+// Import order is deliberate: the dossier walks imports depth-first, so the rooms, the story
+// and the art come first and the check screens last, in case the text cap trims the tail.
 
+import { goTo, room, settleRoom, drawFade } from './core/rooms.js';
+import { cursorFor, handleClick } from './core/interact.js';
+import { drawEnding, drawHotspotMarkers, drawTitle } from './ui/overlays.js';
+import { nextHint } from './story/hints.js';
+import { drawJuno } from './art/juno.js';
 import { S, flag, hasSave, loadGame, resetState, saveGame } from './core/state.js';
 import { bindInput, onClick, onKey, pointer } from './core/input.js';
 import { updateActions, busy } from './core/actions.js';
 import { isWalking, walkPhase, depthScale } from './core/walk.js';
-import { goTo, room, settleRoom, drawFade } from './core/rooms.js';
-import { cursorFor, handleClick } from './core/interact.js';
-import { drawJuno } from './art/juno.js';
 import { drawHud } from './ui/hud.js';
 import { drawCursor } from './ui/cursor.js';
 import { drawLine, drawMenu, keyMenu, lineActive, menuOpen, updateDialogue, showLine } from './ui/dialogue.js';
-import { drawEnding, drawHotspotMarkers, drawTitle } from './ui/overlays.js';
-import { nextHint } from './story/hints.js';
-import { blip, onAirChord, startHiss, stopHiss, toggleMute } from './audio/radio.js';
+import { blip, onAirChord, slowBoats, startHiss, stopHiss, toggleMute } from './audio/radio.js';
 import { applyShot } from './shots.js';
 import { closeNotebook, drawNotebook, notebookOpen, toggleNotebook } from './ui/notebook.js';
 

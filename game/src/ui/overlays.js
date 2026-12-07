@@ -4,7 +4,7 @@
 import { S } from '../core/state.js';
 import { FONT, fillRound, glow, linear, text, wrapLines } from '../art/draw.js';
 import { PAL, VOICE } from '../art/palette.js';
-import { ENDINGS } from '../story/endings.js';
+import { ENDINGS, endingAfter } from '../story/endings.js';
 import { callIns } from '../story/talk.js';
 
 export function drawHotspotMarkers(ctx, spots, t, showNames) {
@@ -41,7 +41,8 @@ export function drawTitle(ctx, t, canContinue) {
   fillRound(ctx, 520, 380, 240, 56, 12, PAL.wine);
   text(ctx, 'Click to start', 640, 417, { size: 26, color: PAL.cream, weight: 'bold', font: FONT.sans, align: 'center' });
   if (canContinue) text(ctx, 'press L to continue your saved night', 640, 470, { size: 18, color: PAL.teal, font: FONT.sans, align: 'center' });
-  text(ctx, '7 rooms · 4 neighbours who remember · 16 items · 15 story puzzles · 3 endings', 640, 590, { size: 19, color: '#9a8f7a', font: FONT.sans, align: 'center' });
+  text(ctx, 'Left-click: walk · use · talk — right-click: look — Tab: every hotspot — H: hint — N: notebook', 640, 520, { size: 17, color: '#9a8f7a', font: FONT.sans, align: 'center' });
+  text(ctx, '10 rooms · 4 neighbours who remember · 25 items · 26 story puzzles · 4 endings', 640, 590, { size: 19, color: '#9a8f7a', font: FONT.sans, align: 'center' });
 }
 
 export function drawEnding(ctx, t) {
@@ -61,6 +62,11 @@ export function drawEnding(ctx, t) {
     text(ctx, `${who.toUpperCase()}:`, 220, 372 + i * 40, { size: 17, color: VOICE[who], weight: 'bold', font: FONT.sans });
     text(ctx, words.length > 86 ? `${words.slice(0, 84)}…` : words, 330, 372 + i * 40, { size: 20, color: '#f6e6c4' });
   });
-  text(ctx, `${S.solved.length} puzzles · ${S.memory.length} memories · ending ${Object.keys(ENDINGS).indexOf(S.ending) + 1} of 3`, 640, 680, { size: 20, color: '#9a8f7a', font: FONT.sans, align: 'center' });
+  const after = endingAfter(S.ending);
+  const ay = 372 + Math.min(calls.length, 6) * 40 + 10;
+  after.slice(0, calls.length >= 6 ? 1 : 2).forEach((line, i) => {
+    text(ctx, line.length > 86 ? `${line.slice(0, 84)}…` : line, 640, ay + i * 28, { size: 20, color: '#c9bfa8', align: 'center' });
+  });
+  text(ctx, `${S.solved.length} puzzles · ${S.memory.length} memories · ending ${Object.keys(ENDINGS).indexOf(S.ending) + 1} of 4`, 640, 680, { size: 20, color: '#9a8f7a', font: FONT.sans, align: 'center' });
   text(ctx, 'Click to play the night again', 640, 730, { size: 22, color: PAL.teal, weight: 'bold', font: FONT.sans, align: 'center' });
 }

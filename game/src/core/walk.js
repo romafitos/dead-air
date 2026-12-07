@@ -6,6 +6,7 @@ import { S } from './state.js';
 let floor = [[0, 520], [1280, 520], [1280, 640], [0, 640]];
 let target = null;
 let phase = 0;
+let pose = false;
 let horizon = 420;
 let nearY = 640;
 
@@ -61,8 +62,14 @@ export function setTarget(x, y) {
   target = nearestFloorPoint(x, y);
 }
 
-export const isWalking = () => target !== null;
+export const isWalking = () => target !== null || pose;
 export const walkPhase = () => phase;
+
+/** Freezes Juno mid-stride for a screenshot: her legs swing as if she is arriving. */
+export function setWalkPose(on, phaseValue = 1.1) {
+  pose = on;
+  phase = phaseValue;
+}
 
 export function stepWalk(dt) {
   if (!target) return;

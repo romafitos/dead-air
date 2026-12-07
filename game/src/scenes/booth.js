@@ -45,6 +45,11 @@ function drawBack(ctx, t) {
   ctx.lineWidth = 8;
   ctx.strokeRect(306, 76, 508, 268);
   line(ctx, 560, 76, 560, 344, '#5a4470', 6);
+  // heavy curtains at the window's edges, never opened since 1978
+  for (let k = 0; k < 4; k++) {
+    fillRound(ctx, 306 + k * 10, 76, 12, 268, 4, k % 2 ? '#5a2430' : '#6b2f45');
+    fillRound(ctx, 780 - k * 10, 76, 12, 268, 4, k % 2 ? '#5a2430' : '#6b2f45');
+  }
 
   // ON AIR sign above the window — the focal point
   const onAir = flag('onAir');
@@ -66,6 +71,10 @@ function drawBack(ctx, t) {
   // the door to the hallway
   fillRound(ctx, 1210, 150, 70, 350, 4, '#4a3348');
   ellipse(ctx, 1226, 330, 6, 6, PAL.sodium);
+  // the manager's office door on the left wall, locked since the buyers came
+  fillRound(ctx, 0, 160, 60, 200, 4, flag('officeOpen') ? '#14111e' : '#3a2e44');
+  ellipse(ctx, 44, 270, 5, 5, flag('officeOpen') ? '#3fd0c0' : PAL.sodium);
+  text(ctx, 'OFFICE', 30, 150, { size: 13, color: PAL.cream, weight: 'bold', font: FONT.sans, align: 'center' });
   // floor
   ctx.fillStyle = linear(ctx, 0, 500, 0, 640, [[0, '#4b3442'], [1, '#2a1d2a']]);
   ctx.fillRect(0, 500, 1280, 140);
@@ -102,6 +111,14 @@ function drawBack(ctx, t) {
   line(ctx, 650, 300, 590, 330, '#2a2a33', 6);
   fillRound(ctx, 566, 316, 34, 56, 16, '#3a3a46');
   for (let k = 0; k < 4; k++) line(ctx, 570, 328 + k * 10, 596, 328 + k * 10, '#55556a', 2);
+  // Teo's spare headphones, hanging on the boom arm
+  ctx.beginPath();
+  ctx.arc(648, 392, 16, Math.PI * 1.05, Math.PI * 1.95);
+  ctx.strokeStyle = '#2a2a33';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  fillRound(ctx, 628, 384, 8, 16, 4, '#3fd0c0');
+  fillRound(ctx, 660, 384, 8, 16, 4, '#3fd0c0');
   if (!flag('mugTaken')) {
     fillRound(ctx, 410, 394, 26, 22, 4, PAL.cream);
     fillRound(ctx, 413, 400, 20, 6, 2, PAL.teal);
@@ -158,6 +175,37 @@ function spots() {
       use: () => approach(list[7], j('Mine. I\'ll fill it later.'), { update: () => (setFlag('mugTaken'), give('mug'), true) }),
     });
   }
+  list.push({
+    id: 'faders', name: 'mixer faders', shape: { x: 380, y: 430, w: 400, h: 80 }, at: [580, 545], kind: 'use',
+    look: () => approach(spotOf(list, 'faders'), j('Twelve faders, all pulled down. The desk is waiting for a voice to give it something to mix.')),
+    use: () => approach(spotOf(list, 'faders'), j('I slide one up, one down. The meters stay flat — the desk is fine, the signal is not. The problem is further up the chain.')),
+  });
+  list.push({
+    id: 'phones', name: 'spare headphones', shape: { x: 620, y: 380, w: 60, h: 40 }, at: [650, 545], kind: 'use',
+    look: () => approach(spotOf(list, 'phones'), j('My spare headphones, hanging on the mic stand. Teo\'s pair, actually — I never gave them back.')),
+    use: () => approach(spotOf(list, 'phones'), j('I put them on. The booth sounds like the inside of a seashell, and the dead air sounds like the sea.')),
+  });
+  list.push({
+    id: 'curtains', name: 'curtains', shape: { x: 300, y: 70, w: 40, h: 280 }, at: [330, 545], kind: 'look',
+    look: () => approach(spotOf(list, 'curtains'), j('Heavy curtains, never opened since 1978. "Sound insulation", Teo said. The town knows better.')),
+    use: () => approach(spotOf(list, 'curtains'), j('I do not touch them. Some curtains have seen things.')),
+  });
+  list.push({
+    id: 'lamp', name: 'desk lamp', shape: { x: 480, y: 400, w: 80, h: 30 }, at: [520, 545], kind: 'look',
+    look: () => approach(spotOf(list, 'lamp'), j('The desk lamp. It has lit eleven years of night shifts and never once asked for a night off.')),
+    use: () => approach(spotOf(list, 'lamp'), j('Warm and steady. The only light in the building that never flickers.')),
+  });
+  list.push({
+    id: 'office', name: 'manager\'s office', shape: { x: 0, y: 160, w: 60, h: 200 }, at: [90, 560], kind: flag('officeOpen') ? 'exit' : 'use', to: flag('officeOpen') ? 'office' : undefined, dir: Math.PI,
+    locked: () => !flag('officeOpen'),
+    look: () => approach(spotOf(list, 'office'), j(flag('officeOpen') ? 'The manager\'s office, open from the back. His desk is still a crime scene.' : 'The manager\'s office. He locked it the day the buyers came, and took the key with him.')),
+    use: () => approach(spotOf(list, 'office'), j('Locked. The manager\'s key went with him — but Teo kept a spare for the back door, somewhere out in the alley.')),
+    items: {
+      keys: () => approach(spotOf(list, 'office'), j('Studio keys, hallway keys, vault keys. None of them fit the manager\'s lock.')),
+      servicekey: () => approach(spotOf(list, 'office'), j('This is the service key — it fits the back door in the alley, not this one.')),
+    },
+  });
+  const spotOf = (l, id) => l.find((s) => s.id === id);
   const this0 = () => list[0];
   return list;
 }
@@ -167,7 +215,7 @@ export const booth = {
   title: 'Studio B',
   floor: [[20, 520], [1270, 520], [1270, 636], [20, 636]],
   depth: { far: 500, near: 640 },
-  entries: { default: [560, 580, 1], hallway: [1180, 580, -1] },
+  entries: { default: [560, 580, 1], hallway: [1180, 580, -1], office: [100, 580, 1] },
   drawBack,
   spots,
   actors: () => [],

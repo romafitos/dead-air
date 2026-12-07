@@ -4,7 +4,7 @@
 import { VOICE } from '../art/palette.js';
 import { FONT, fillRound, text, wrapLines } from '../art/draw.js';
 
-const NAMES = { juno: 'JUNO', rudy: 'RUDY', mags: 'MAGS', ines: 'MRS. INES (line 2)', dex: 'DEX (payphone)', gull: 'THE GULL', radio: 'WKND 88.1' };
+const NAMES = { juno: 'JUNO', rudy: 'RUDY', mags: 'MAGS', ines: 'MRS. INES (line 2)', dex: 'DEX (payphone)', gull: 'THE GULL', cat: 'THE ALLEY CAT', radio: 'WKND 88.1' };
 
 let line = null;
 let menu = null;
@@ -32,6 +32,9 @@ export function openMenu(title, options) {
 }
 
 export const menuOpen = () => menu !== null;
+
+/** The open menu's option texts, for tests and the notebook: an empty list when no menu is open. */
+export const menuOptions = () => (menu ? menu.options.map((o) => o.text) : []);
 
 export function closeMenu() {
   menu = null;

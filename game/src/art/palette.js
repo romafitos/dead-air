@@ -35,5 +35,6 @@ export const VOICE = {
   ines: '#c8a8ff',
   dex: '#9be38a',
   gull: '#e8e8e8',
+  cat: '#e8c890',
   radio: '#3fd0c0',
 };

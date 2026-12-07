@@ -30,6 +30,13 @@ function drawBack(ctx, t) {
     fillRound(ctx, 200 + k * 290, 0, 90, 12, 4, on ? '#fff2cf' : '#6a6060');
     if (on) glow(ctx, 245 + k * 290, 20, 200, 'rgba(255,220,150,0.25)');
   }
+  // the station clock, stopped at 2:40 — the minute the signal died
+  ellipse(ctx, 640, 60, 34, 34, PAL.cream);
+  ellipse(ctx, 640, 60, 30, 30, '#1b1626');
+  for (let k = 0; k < 12; k++) ellipse(ctx, 640 + Math.cos(k * 0.524) * 26, 60 + Math.sin(k * 0.524) * 26, 2, 2, PAL.cream);
+  line(ctx, 640, 60, 640 + Math.cos(-1.9) * 20, 60 + Math.sin(-1.9) * 20, PAL.cream, 3);
+  line(ctx, 640, 60, 640 + Math.cos(-0.5) * 26, 60 + Math.sin(-0.5) * 26, '#ff6040', 3);
+  ellipse(ctx, 640, 60, 3, 3, PAL.sodium);
   // door back to the booth (left)
   fillRound(ctx, 0, 160, 70, 320, 4, '#4a3348');
   text(ctx, 'STUDIO B', 35, 150, { size: 14, color: PAL.cream, weight: 'bold', font: FONT.sans, align: 'center' });
@@ -72,6 +79,9 @@ function drawBack(ctx, t) {
   glow(ctx, 1205, 240, 90, 'rgba(255,200,120,0.25)');
   fillRound(ctx, 1160, 340, 90, 12, 4, '#c8ccd8');
   text(ctx, 'EXIT', 1205, 160, { size: 15, color: '#ff7a6a', weight: 'bold', font: FONT.sans, align: 'center' });
+  // the mat by the street door, worn down to WKND
+  fillRound(ctx, 1150, 480, 110, 16, 3, '#5a3a3a');
+  text(ctx, 'WKND', 1205, 492, { size: 11, color: '#c8b48a', weight: 'bold', font: FONT.sans, align: 'center' });
   // floor tiles
   ctx.fillStyle = linear(ctx, 0, 470, 0, 640, [[0, '#5a4a52'], [1, '#2e2430']]);
   ctx.fillRect(0, 470, 1280, 170);
@@ -81,6 +91,12 @@ function drawBack(ctx, t) {
   ellipse(ctx, 375, 534, 8, 8, '#222');
   ellipse(ctx, 455, 534, 8, 8, '#222');
   fillRound(ctx, 372, 438, 34, 36, 4, '#e8e8e0');
+  // the notice board above the cart
+  fillRound(ctx, 350, 210, 100, 90, 4, '#6a4630');
+  fillRound(ctx, 358, 218, 84, 74, 2, '#c8b48a');
+  fillPoly(ctx, [[366, 228], [396, 226], [398, 248], [368, 250]], PAL.paper);
+  fillPoly(ctx, [[404, 254], [434, 252], [436, 274], [406, 276]], '#e8d6ae');
+  fillPoly(ctx, [[366, 258], [396, 256], [398, 278], [368, 280]], '#f0a640');
   if (!flag('tapeTaken')) {
     ellipse(ctx, 440, 462, 15, 10, '#232028');
     ellipse(ctx, 440, 460, 6, 4, PAL.paper);
@@ -139,7 +155,13 @@ function spots() {
     });
   }
   spot({
+    id: 'board', name: 'notice board', shape: { x: 350, y: 210, w: 100, h: 90 }, at: [400, 560], kind: 'look',
+    look: () => approach(spotNamed(list, 'board'), j('The station notice board. "Do not feed the gull." "The roof key is with M." "Who took my gaffer? — R."')),
+    use: () => approach(spotNamed(list, 'board'), j('Three notes, all in different hands, all about the same three things. This station runs on sticky notes.')),
+  });
+  spot({
     id: 'vault', name: 'record vault', shape: { x: 520, y: 170, w: 170, h: 310 }, at: [605, 520], kind: flag('vaultOpen') ? 'exit' : 'use', to: flag('vaultOpen') ? 'vault' : undefined, dir: -Math.PI / 2,
+    locked: () => !flag('vaultOpen'),
     look: () => approach(spotNamed(list, 'vault'), j('The vault: every record WKND ever owned, including Teo Marsh\'s private collection.')),
     use: () => approach(spotNamed(list, 'vault'), j('Locked. My station keys should open it.')),
     items: {
@@ -152,6 +174,7 @@ function spots() {
   });
   spot({
     id: 'up', name: 'roof stairs', shape: { x: 920, y: 170, w: 120, h: 310 }, at: [980, 520], kind: flag('roofOpen') ? 'exit' : 'use', to: flag('roofOpen') ? 'roof' : undefined, dir: -Math.PI / 2,
+    locked: () => !flag('roofOpen'),
     look: () => approach(spotNamed(list, 'up'), j('The roof door. The transmitter mast is up there.')),
     use: () => approach(spotNamed(list, 'up'), j('Locked. The roof key went missing when Teo retired. None of mine fit.')),
     items: {
@@ -159,7 +182,27 @@ function spots() {
       roofkey: () => approach(spotNamed(list, 'up'), j('The little boat key turns like it was oiled yesterday.'), run(() => (setFlag('roofOpen'), solve('roofdoor'), remember('mags', 'roofkey')))),
     },
   });
+  spot({
+    id: 'records', name: 'gold records', shape: { x: 140, y: 110, w: 1100, h: 100 }, at: [640, 540], kind: 'look',
+    look: () => approach(spotNamed(list, 'records'), j('Four gold records on the wall. Each one is a night this station saved itself.')),
+    use: () => approach(spotNamed(list, 'records'), j('The 1974 Harbor Four, live. The 1981 flood broadcast, when the town listened from their roofs. The 1994 blackout show. And last year\'s — mine, the night the storm took the mast and I talked for six hours straight.')),
+  });
+  spot({
+    id: 'lights', name: 'ceiling lights', shape: { x: 180, y: 0, w: 920, h: 30 }, at: [640, 540], kind: 'look',
+    look: () => approach(spotNamed(list, 'lights'), j('Four ceiling lights, one of them flickering. Rudy has been meaning to fix it since 2019. It flickers in time with the station\'s heartbeat, or so he claims.')),
+    use: () => approach(spotNamed(list, 'lights'), j('I cannot reach them. Rudy can, and he will not, and that is the whole story.')),
+  });
+  spot({
+    id: 'clock', name: 'station clock', shape: { x: 600, y: 20, w: 80, h: 80 }, at: [640, 540], kind: 'look',
+    look: () => approach(spotNamed(list, 'clock'), j('The station clock, stopped at 2:40 — the minute the signal died. It has not moved since, and nobody has wound it. We all know what time it is.')),
+    use: () => approach(spotNamed(list, 'clock'), j('I tap the glass. 2:40. It will stay 2:40 until we are back on air, and then it will be three.')),
+  });
   spot({ id: 'street', name: 'Elm Street', shape: { x: 1150, y: 170, w: 110, h: 310 }, at: [1205, 580], kind: 'exit', to: 'street', dir: 0 });
+  spot({
+    id: 'mat', name: 'doormat', shape: { x: 1150, y: 480, w: 110, h: 16 }, at: [1205, 560], kind: 'look',
+    look: () => approach(spotNamed(list, 'mat'), j('The mat by the street door says WKND in letters worn down to almost nothing. Eleven years of night hosts, wiping their boots on the same four letters.')),
+    use: () => approach(spotNamed(list, 'mat'), j('I wipe my boots. The mat has earned it.')),
+  });
   return list;
 }
 

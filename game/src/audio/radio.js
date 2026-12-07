@@ -67,6 +67,18 @@ export function onAirChord() {
   [261.6, 329.6, 392, 523.2].forEach((f, i) => setTimeout(() => blip(f, 900), i * 140));
 }
 
+/** The first bars of "Slow Boats", the Harbor Four's song: a slow, boat-rocking phrase in
+ * C major, played on triangle waves so it sounds like a small radio, not a concert hall. */
+export function slowBoats() {
+  const notes = [261.6, 329.6, 392, 329.6, 261.6, 220, 261.6, 329.6, 392, 523.2, 392, 329.6];
+  notes.forEach((f, i) => setTimeout(() => blip(f, 520), i * 340));
+}
+
+/** A telephone ring: two short bursts, the way the studio phone and the payphone sound. */
+export function phoneRing() {
+  [0, 1, 4, 5].forEach((k) => setTimeout(() => blip(1240, 120), k * 160));
+}
+
 export function toggleMute() {
   muted = !muted;
   if (muted) stopHiss();

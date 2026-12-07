@@ -43,6 +43,19 @@ function drawBack(ctx, t) {
     if (lit) glow(ctx, 741 + k * 42, 306, 20, 'rgba(63,208,192,0.6)');
   }
   text(ctx, 'TX MAIN', 780, 336, { size: 13, color: PAL.cream, weight: 'bold', font: FONT.sans, align: 'center' });
+  // Teo's fuse chart pinned beside the box
+  fillRound(ctx, 880, 160, 90, 120, 3, PAL.paper);
+  text(ctx, 'FUSES', 925, 182, { size: 12, color: '#8a2f2f', weight: 'bold', font: FONT.sans, align: 'center' });
+  for (let k = 0; k < 3; k++) line(ctx, 890, 200 + k * 22, 960, 200 + k * 22, '#7a6a52', 2);
+  text(ctx, '30A', 925, 268, { size: 13, color: '#2e2420', weight: 'bold', font: FONT.sans, align: 'center' });
+  // a shelf of old broadcast tapes above the workbench
+  fillRound(ctx, 940, 260, 300, 14, 3, '#6a4630');
+  for (let k = 0; k < 8; k++) fillRound(ctx, 950 + k * 36, 232, 28, 28, 2, ['#c8423a', '#3fd0c0', '#f0a640', '#6b2f45', '#e8d6ae', '#5c7fa8', '#2b2448', '#8a3f36'][k]);
+  text(ctx, 'BROADCASTS', 1090, 220, { size: 13, color: PAL.cream, weight: 'bold', font: FONT.sans, align: 'center' });
+  // the bench calendar, stuck on March 1998
+  fillRound(ctx, 880, 290, 70, 60, 3, PAL.paper);
+  text(ctx, 'MAR', 915, 312, { size: 12, color: '#8a2f2f', weight: 'bold', font: FONT.sans, align: 'center' });
+  text(ctx, '1998', 915, 332, { size: 13, color: '#2e2420', weight: 'bold', font: FONT.sans, align: 'center' });
   // workbench with the wire coil
   fillRound(ctx, 940, 360, 300, 22, 4, '#6a4630');
   line(ctx, 960, 382, 960, 500, '#4a3020', 8);
@@ -93,6 +106,26 @@ function spots() {
     id: 'bench', name: 'workbench', shape: { x: 940, y: 320, w: 160, h: 180 }, at: [1020, 560], kind: 'look',
     look: () => approach(at('bench'), j('Teo\'s bench. A soldering iron with no plug, and a calendar stuck on March 1998.')),
     use: () => approach(at('bench'), j('Nothing here works except, apparently, the calendar\'s sense of humour.')),
+  });
+  list.push({
+    id: 'chart', name: 'fuse chart', shape: { x: 880, y: 160, w: 90, h: 120 }, at: [900, 560], kind: 'look',
+    look: () => approach(at('chart'), j('Teo\'s fuse chart, in his own hand: "TX MAIN — 30 amp. Nothing smaller will hold. Nothing bigger is safe."')),
+    use: () => approach(at('chart'), j('I have read it three times. Thirty amps, no smaller, no bigger. Rudy\'s fuse is exactly right.')),
+  });
+  list.push({
+    id: 'tapes', name: 'old broadcast tapes', shape: { x: 940, y: 210, w: 300, h: 70 }, at: [1090, 560], kind: 'look',
+    look: () => approach(at('tapes'), j('A shelf of old broadcast tapes above the bench. "Flood \'81", "Blackout \'94", "Storm — Juno, 6 hours". That last one is mine.')),
+    use: () => approach(at('tapes'), j('They are all labelled in Teo\'s pencil. He kept every night that mattered. The master of his last night is in the archive, not here.')),
+  });
+  list.push({
+    id: 'pipes', name: 'ceiling pipes', shape: { x: 0, y: 20, w: 1280, h: 70 }, at: [640, 560], kind: 'look',
+    look: () => approach(at('pipes'), j('The ceiling pipes, sweating in the cold. One of them carries hot water to the diner across the street — Mags and the station share more than a street.')),
+    use: () => approach(at('pipes'), j('Cold, damp, and older than I am. They are not the problem tonight.')),
+  });
+  list.push({
+    id: 'calendar', name: 'bench calendar', shape: { x: 880, y: 290, w: 70, h: 60 }, at: [915, 560], kind: 'look',
+    look: () => approach(at('calendar'), j('A calendar stuck on March 1998. Teo circled the 3rd in red pencil and wrote "first broadcast, 24 years". He never turned the page again.')),
+    use: () => approach(at('calendar'), j('I leave it on March. Some pages you do not turn.')),
   });
   return list;
 }

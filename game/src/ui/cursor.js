@@ -65,8 +65,22 @@ function crosshair(ctx, x, y) {
   line(ctx, x, y + 3, x, y + 9, '#fbf1dc', 2);
 }
 
+function lock(ctx, x, y) {
+  ctx.strokeStyle = '#ffc861';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(x, y - 4, 7, Math.PI, 0);
+  ctx.stroke();
+  fillRound(ctx, x - 11, y - 4, 22, 17, 4, '#ffc861');
+  ctx.beginPath();
+  ctx.arc(x, y + 3, 3, 0, Math.PI * 2);
+  ctx.fillStyle = '#1b1630';
+  ctx.fill();
+  line(ctx, x, y + 5, x, y + 9, '#1b1630', 2);
+}
+
 /**
- * kind: 'walk' | 'look' | 'use' | 'talk' | 'exit' | 'item'.
+ * kind: 'walk' | 'look' | 'use' | 'talk' | 'exit' | 'item' | 'locked'.
  * label: the hotspot's verb line, e.g. "Talk to Rudy" or "Use fuse on fuse box".
  */
 export function drawCursor(ctx, x, y, kind, label, held, exitDir = 0) {
@@ -80,6 +94,7 @@ export function drawCursor(ctx, x, y, kind, label, held, exitDir = 0) {
   else if (kind === 'use') hand(ctx, x, y);
   else if (kind === 'talk') bubble(ctx, x, y);
   else if (kind === 'exit') exitArrow(ctx, x, y, exitDir);
+  else if (kind === 'locked') lock(ctx, x, y);
   else crosshair(ctx, x, y);
   if (label) {
     ctx.font = `bold 19px ${FONT.sans}`;

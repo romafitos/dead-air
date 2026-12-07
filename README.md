@@ -9,15 +9,20 @@ signal dies. If the station is still silent at the 3:00 sign-off, the licence la
 buyers get the frequency. Juno Vale, the night host, has twenty minutes, a ring of keys and an
 empty mug.
 
-**7 rooms · 4 neighbours who remember · 16 items · 15 story puzzles · 3 endings**
+**10 rooms · 4 neighbours who remember · 25 items · 26 story puzzles · 4 endings**
 
-- **Rooms:** Studio B, the hallway, Teo's record vault, the basement, the roof, Elm Street and the Owl Diner.
-- **Neighbours who remember:** Rudy the janitor remembers who brought him coffee; Mags at the diner
-  remembers whether you sat with her or rushed her; Mrs. Ines on line 2 remembers your promise; Dex,
-  calling the payphone from Route 9, remembers his request. They all call in after the broadcast.
+- **Rooms:** Studio B, the hallway, Teo's record vault, the archive annex, the manager's office,
+  the basement, the roof, Elm Street, the Owl Diner and the alley behind it.
+- **Neighbours who remember:** Rudy the janitor remembers who brought him coffee and who told him
+  about Teo's tape; Mags at the diner remembers whether you sat with her or rushed her, the photo
+  you showed her and her song playing again; Mrs. Ines on line 2 remembers your promise; Dex,
+  calling the payphone from Route 9, remembers his request and being told the licence is safe.
+  They all call in after the broadcast.
 - **Puzzles come from the story:** the dead transmitter, a blown fuse, a gull nesting on the feed,
-  a roof key a retired engineer left with "M.".
-- **Three endings:** at 3:00 you choose what goes out on 88.1.
+  a roof key a retired engineer left with "M.", a tape that knows the safe combination, a cat
+  that knows where the spare key sleeps, and a jukebox that has waited since 1979.
+- **Four endings:** at 3:00 you choose what goes out on 88.1 — the song, the log, the truth,
+  or the licence itself.
 
 ## How to play
 

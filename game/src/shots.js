@@ -1,8 +1,11 @@
 // Screenshot set-ups: ?shot=1..4 puts the night in a chosen moment, so every screenshot is a
-// real render of the game's own code in four different moods.
+// real render of the game's own code in four different moods. Shot 1 is the cover: Juno big in
+// frame, the ON AIR sign, a dialogue line and two objects in the strip. Shot 2 catches her
+// mid-stride, arriving in the hallway. Shot 4 shows the new alley and its cat.
 
 import { S, give, remember, resetState, setFlag } from './core/state.js';
 import { goTo } from './core/rooms.js';
+import { setWalkPose } from './core/walk.js';
 import { showLine, openMenu } from './ui/dialogue.js';
 import { toggleNotebook } from './ui/notebook.js';
 
@@ -14,7 +17,7 @@ export const SHOTS = {
     setup() {
       goTo('booth', 'default', false);
       S.x = 640;
-      S.y = 590;
+      S.y = 618;
       S.facing = 1;
       ['mug', 'coin', 'flashlight'].forEach(give);
       setFlag('mugTaken');
@@ -32,15 +35,16 @@ export const SHOTS = {
     labels: true,
     setup() {
       goTo('hallway', 'default', false);
-      S.x = 610;
-      S.y = 590;
-      S.facing = -1;
+      S.x = 420;
+      S.y = 595;
+      S.facing = 1;
+      setWalkPose(true, 1.2);
       ['torch', 'record', 'fuse', 'logpage'].forEach(give);
       ['vaultOpen', 'rudyAwake', 'batteryBought', 'lockerOpen', 'flashTaken', 'mugTaken', 'coinTaken'].forEach((f) => setFlag(f));
       remember('rudy', 'coffee');
       S.solved = ['coin', 'vending', 'light', 'coffee', 'rudy', 'vault', 'record', 'log'];
       S.clock = 168;
-      showLine('rudy', 'Thirty years nobody brought me a coffee, kid. Here — my last 30-amp fuse.', 99999);
+      showLine('juno', 'Back from the diner. Rudy, I need your fuse — and your gaffer.', 99999);
     },
   },
   3: {
@@ -68,20 +72,19 @@ export const SHOTS = {
   },
   4: {
     t: 11700,
-    pointer: [870, 380],
-    labels: false,
+    pointer: [810, 400],
+    labels: true,
     setup() {
-      goTo('roof', 'default', false);
-      S.x = 780;
+      goTo('alley', 'default', false);
+      S.x = 560;
       S.y = 585;
       S.facing = 1;
-      ['record', 'logpage', 'roofkey', 'wrench'].forEach(give);
-      ['vaultOpen', 'rudyAwake', 'fuseIn', 'roofOpen', 'gullFed', 'gullGone', 'feedIn', 'clampTight', 'onAir', 'toolboxOpen', 'wrenchTaken'].forEach((f) => setFlag(f));
-      remember('rudy', 'coffee');
+      ['sardines', 'servicekey', 'antcable', 'master'].forEach(give);
+      ['catSeen', 'catFed', 'keyFound', 'dumpsterDone'].forEach((f) => setFlag(f));
       remember('mags', 'kind');
-      S.solved = ['coin', 'vending', 'light', 'coffee', 'rudy', 'vault', 'record', 'log', 'fuse', 'cable', 'mags', 'roofdoor', 'gull', 'feed', 'clamp'];
-      S.clock = 179;
-      showLine('juno', 'Eighty-eight point one, all the way to the harbour. We are ON AIR. One minute to spare.', 99999);
+      S.solved = ['coin', 'vending', 'light', 'coffee', 'rudy', 'vault', 'record', 'log', 'fuse', 'catalogue', 'cat', 'dumpster'];
+      S.clock = 172;
+      showLine('juno', 'The cat got its sardines. The key was in the drainpipe all along.', 99999);
     },
   },
 };

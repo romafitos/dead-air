@@ -6,8 +6,8 @@ import { ITEMS, drawItemIcon } from '../art/items.js';
 import { FONT, fillRound, glow, linear, text } from '../art/draw.js';
 import { PAL } from '../art/palette.js';
 
-const SLOT = 84;
-const GAP = 10;
+const SLOT = 78;
+const GAP = 8;
 const SLOTS_X = 296;
 const SLOTS_Y = 670;
 const SLOT_COUNT = 8;
@@ -16,6 +16,8 @@ const BUTTONS = [
   { id: 'save', label: 'Save', x: 1158, y: 724, w: 54 },
   { id: 'load', label: 'Load', x: 1218, y: 724, w: 54 },
 ];
+const SCROLL_LEFT = { x: 262, y: 700, w: 28, h: 28 };
+const SCROLL_RIGHT = { x: 992, y: 700, w: 28, h: 28 };
 
 let invOffset = 0;
 
@@ -23,8 +25,23 @@ function slotRect(i) {
   return { x: SLOTS_X + i * (SLOT + GAP), y: SLOTS_Y, w: SLOT, h: SLOT };
 }
 
+const maxOffset = () => Math.max(0, S.inv.length - SLOT_COUNT);
+
+function clampOffset() {
+  if (invOffset > maxOffset()) invOffset = maxOffset();
+}
+
+/** The inventory window's first visible index, for tests and the notebook. */
+export const getInvOffset = () => invOffset;
+export function scrollInv(dir) {
+  invOffset = Math.max(0, Math.min(maxOffset(), invOffset + dir * SLOT_COUNT));
+}
+
 export function hudHit(x, y) {
   if (y < 640) return null;
+  const hit = (r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+  if (hit(SCROLL_LEFT)) return { type: 'scroll', dir: -1 };
+  if (hit(SCROLL_RIGHT)) return { type: 'scroll', dir: 1 };
   for (let i = 0; i < SLOT_COUNT; i++) {
     const r = slotRect(i);
     if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
@@ -44,10 +61,12 @@ export function drawHud(ctx, t, sceneTitle, hx, hy, toast) {
   ctx.fillRect(0, 640, 1280, 3);
 
   text(ctx, sceneTitle.toUpperCase(), 24, 682, { size: 17, color: PAL.amber, weight: 'bold', font: FONT.sans });
-  text(ctx, clockText(), 24, 728, { size: 40, color: PAL.cream, weight: 'bold', font: FONT.mono });
-  text(ctx, 'sign-off at 3:00', 26, 756, { size: 15, color: '#9a8f7a', font: FONT.sans });
-  const solvedText = `${S.solved.length} / 15 story puzzles`;
-  text(ctx, solvedText, 26, 782, { size: 15, color: '#9a8f7a', font: FONT.sans });
+  text(ctx, clockText(), 24, 724, { size: 40, color: PAL.cream, weight: 'bold', font: FONT.mono });
+  text(ctx, 'sign-off at 3:00', 26, 750, { size: 15, color: '#9a8f7a', font: FONT.sans });
+  const solvedText = `${S.solved.length} / 26 story puzzles`;
+  text(ctx, solvedText, 26, 772, { size: 15, color: '#9a8f7a', font: FONT.sans });
+  const memoryText = `${S.memory.length} ${S.memory.length === 1 ? 'memory' : 'memories'} the town keeps`;
+  text(ctx, memoryText, 26, 792, { size: 13, color: '#6a5f7a', font: FONT.sans });
 
   for (let i = 0; i < SLOT_COUNT; i++) {
     const r = slotRect(i);
@@ -61,6 +80,16 @@ export function drawHud(ctx, t, sceneTitle, hx, hy, toast) {
   }
   const heldName = S.held ? `Holding: ${ITEMS[S.held].name} — click a hotspot or another item` : 'Inventory — click an item to hold it, right-click to look';
   text(ctx, heldName, SLOTS_X, 783, { size: 15, color: S.held ? PAL.sodium : '#9a8f7a', font: FONT.sans });
+  // scroll arrows beside the strip: only lit when there is another page in that direction
+  clampOffset();
+  const canLeft = invOffset > 0;
+  const canRight = invOffset < maxOffset();
+  const drawArrow = (r, ch, on) => {
+    fillRound(ctx, r.x, r.y, r.w, r.h, 6, on ? '#5a4a38' : '#221f1e');
+    text(ctx, ch, r.x + 14, r.y + 20, { size: 20, color: on ? '#e8dcc8' : '#3a3430', weight: 'bold', font: FONT.sans, align: 'center' });
+  };
+  drawArrow(SCROLL_LEFT, '‹', canLeft);
+  drawArrow(SCROLL_RIGHT, '›', canRight);
 
   const onAir = flag('onAir');
   const lampOn = onAir || Math.floor(t / 700) % 2 === 0;

@@ -6,7 +6,7 @@ import { approach, cancelActions, enqueue, say, walkTo, run } from './actions.js
 import { goTo, room } from './rooms.js';
 import { ITEMS, findCombo } from '../art/items.js';
 import { menuOpen, clickMenu, skipLine, lineActive } from '../ui/dialogue.js';
-import { hudHit } from '../ui/hud.js';
+import { hudHit, scrollInv } from '../ui/hud.js';
 
 const REFUSALS = [
   'That does not go there.',
@@ -41,11 +41,13 @@ export function cursorFor(x, y) {
       return { kind: 'use', label: S.held === hud.item ? `Put back ${ITEMS[hud.item].name}` : `Hold ${ITEMS[hud.item].name}` };
     }
     if (hud.type === 'button') return { kind: 'use', label: '' };
+    if (hud.type === 'scroll') return { kind: 'use', label: hud.dir < 0 ? 'Earlier items' : 'More items' };
     return { kind: S.held ? 'item' : 'walk', label: '' };
   }
   const spot = spotAt(x, y);
   if (!spot) return { kind: S.held ? 'item' : 'walk', label: '' };
   if (S.held) return { kind: 'item', label: `Use ${ITEMS[S.held].name} on ${spot.name}` };
+  if (spot.locked?.()) return { kind: 'locked', label: `Locked — ${spot.name}` };
   return { kind: spot.kind, label: `${VERB[spot.kind]} ${spot.name}`, dir: spot.dir ?? 0 };
 }
 
@@ -86,6 +88,7 @@ function useHeldOn(spot) {
 
 function clickHud(hud, look, onButton) {
   if (hud.type === 'button') return onButton(hud.id);
+  if (hud.type === 'scroll') return scrollInv(hud.dir);
   if (hud.type !== 'slot') {
     S.held = null;
     return;

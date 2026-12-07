@@ -88,7 +88,44 @@ export function drawMags(ctx, x, y, s, t, talking, warm) {
   ctx.restore();
 }
 
-/** The gull that nests on the transmitter box. fed makes it waddle off with the pie. */
+/** The alley cat: a thin tabby, curled on the crates — or washing its face by the drainpipe once fed. */
+export function drawCat(ctx, x, y, s, t, fed) {
+  groundShadow(ctx, x, y, 30 * s);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  const breathe = Math.sin(t / 700) * 1.5;
+  // curled body and striped back
+  ellipse(ctx, 0, -18 - breathe * 0.3, 30, 18, '#8a6a42');
+  for (let k = 0; k < 4; k++) line(ctx, -18 + k * 12, -34 - breathe * 0.3, -14 + k * 12, -8 - breathe * 0.3, '#5a4028', 3);
+  // tail, curled around the paws
+  ctx.beginPath();
+  ctx.ellipse(-24, -6, 16, 6, 0.5, 0, Math.PI * 2);
+  ctx.strokeStyle = '#8a6a42';
+  ctx.lineWidth = 7;
+  ctx.stroke();
+  // head with two sharp ears
+  ellipse(ctx, 24, -34 - breathe * 0.3, 13, 12, '#9a7a4e');
+  fillPoly(ctx, [[14, -42], [18, -56], [24, -44]], '#9a7a4e');
+  fillPoly(ctx, [[26, -44], [32, -56], [36, -42]], '#9a7a4e');
+  fillPoly(ctx, [[17, -44], [19, -52], [22, -45]], '#c98a9a');
+  // eyes: green slits, watching
+  ellipse(ctx, 28, -36 - breathe * 0.3, 2.4, 3, '#7ac74a');
+  ellipse(ctx, 20, -36 - breathe * 0.3, 2.4, 3, '#7ac74a');
+  // whiskers
+  line(ctx, 32, -30, 44, -32, 'rgba(240,230,210,0.7)', 1);
+  line(ctx, 32, -28, 44, -26, 'rgba(240,230,210,0.7)', 1);
+  if (fed) {
+    // one paw raised, washing its face — the picture of a smug cat
+    ellipse(ctx, 30, -22 - breathe * 0.3, 5, 4, '#9a7a4e');
+    ctx.beginPath();
+    ctx.arc(24, -30, 6, 0.2 * Math.PI, 0.8 * Math.PI);
+    ctx.strokeStyle = '#5a4028';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
 export function drawGull(ctx, x, y, s, t, fed) {
   ctx.save();
   ctx.translate(x, y);

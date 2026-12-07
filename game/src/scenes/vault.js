@@ -45,6 +45,11 @@ function shelves(ctx) {
     fillPoly(ctx, [[1160, 300], [1210, 296], [1214, 332], [1162, 334]], PAL.paper);
     for (let k = 0; k < 4; k++) line(ctx, 1168, 306 + k * 7, 1204, 305 + k * 7, '#7a6a52', 2);
   }
+  // the narrow archive door in the middle bay, above Teo's crate
+  fillRound(ctx, 600, 60, 120, 160, 4, '#3a2e44');
+  fillRound(ctx, 612, 72, 96, 148, 3, '#14111e');
+  ellipse(ctx, 690, 150, 5, 5, PAL.sodium);
+  text(ctx, 'ARCHIVE', 660, 52, { size: 13, color: PAL.cream, weight: 'bold', font: FONT.sans, align: 'center' });
   // poster of the Harbor Four, 1974
   fillRound(ctx, 1060, 90, 150, 170, 4, '#1f6f73');
   ellipse(ctx, 1135, 150, 40, 40, '#f0a640');
@@ -78,6 +83,11 @@ function drawBack(ctx, t) {
 
 function spots() {
   const list = [{ id: 'out', name: 'hallway', shape: { x: 0, y: 380, w: 90, h: 260 }, at: [60, 600], kind: 'exit', to: 'hallway', dir: Math.PI }];
+  if (has('torch')) {
+    list.push({
+      id: 'archive', name: 'archive annex', shape: { x: 600, y: 60, w: 120, h: 160 }, at: [660, 560], kind: 'exit', to: 'library', dir: -Math.PI / 2,
+    });
+  }
   if (!has('torch')) {
     list.push({
       id: 'dark', name: 'darkness', shape: { x: 200, y: 40, w: 1060, h: 560 }, at: [200, 600], kind: 'look',
@@ -116,6 +126,11 @@ function spots() {
     look: () => approach(spotOf(list, 'shelves'), j('Forty thousand records. Alphabetised by Teo, then un-alphabetised by every intern since.')),
     use: () => approach(spotOf(list, 'shelves'), j('No time to browse. Not tonight.')),
   });
+  list.push({
+    id: 'benchradio', name: 'bench radio', shape: { x: 1070, y: 270, w: 80, h: 60 }, at: [1110, 560], kind: 'use',
+    look: () => approach(spotOf(list, 'benchradio'), j('Teo\'s old bench radio. It only picks up one station, and tonight that station is us — or nobody.')),
+    use: () => approach(spotOf(list, 'benchradio'), j(flag('onAir') ? 'There we are. Eighty-eight point one, coming out of Teo\'s own radio.' : 'Static. The bench radio is loyal to a dead station.')),
+  });
   return list;
 }
 
@@ -126,7 +141,7 @@ export const vault = {
   title: 'Record Vault',
   floor: [[20, 520], [1260, 520], [1260, 636], [20, 636]],
   depth: { far: 500, near: 640 },
-  entries: { default: [120, 590, 1], hallway: [120, 590, 1] },
+  entries: { default: [120, 590, 1], hallway: [120, 590, 1], library: [660, 560, 1] },
   drawBack,
   spots,
   actors: () => [],
