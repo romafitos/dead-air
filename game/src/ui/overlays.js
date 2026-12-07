@@ -8,6 +8,11 @@ import { ENDINGS, endingAfter } from '../story/endings.js';
 import { callIns } from '../story/talk.js';
 
 export function drawHotspotMarkers(ctx, spots, t, showNames) {
+  // showNames: false = no names, true = every name, a Set of ids = only those names.
+  // A Set lets a screenshot staging show the essential labels only, so the cover stays
+  // legible at 300 px. Name pills are clamped inside the canvas so a hotspot at the
+  // edge (the office door, the hallway door) never clips or truncates.
+  const only = showNames instanceof Set ? showNames : null;
   for (const s of spots) {
     const cx = s.shape.x + s.shape.w / 2;
     const cy = s.shape.y + Math.min(s.shape.h / 2, 60);
@@ -22,11 +27,12 @@ export function drawHotspotMarkers(ctx, spots, t, showNames) {
     ctx.arc(cx, cy, 3, 0, Math.PI * 2);
     ctx.fillStyle = `rgba(${color},0.9)`;
     ctx.fill();
-    if (showNames) {
+    if (showNames && (!only || only.has(s.id))) {
       ctx.font = `bold 17px ${FONT.sans}`;
       const w = ctx.measureText(s.name).width + 18;
-      fillRound(ctx, cx - w / 2, cy + 16, w, 26, 7, 'rgba(14,10,22,0.85)');
-      text(ctx, s.name, cx, cy + 35, { size: 17, color: `rgb(${color})`, weight: 'bold', font: FONT.sans, align: 'center' });
+      const lx = Math.max(4, Math.min(1280 - w - 4, cx - w / 2));
+      fillRound(ctx, lx, cy + 16, w, 26, 7, 'rgba(14,10,22,0.85)');
+      text(ctx, s.name, lx + w / 2, cy + 35, { size: 17, color: `rgb(${color})`, weight: 'bold', font: FONT.sans, align: 'center' });
     }
   }
 }

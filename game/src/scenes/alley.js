@@ -12,9 +12,10 @@ const j = (w) => say('juno', w);
 
 function drawBack(ctx, t) {
   const r = seeded(41);
-  // the night sky, a thin slice between the two buildings
-  ctx.fillStyle = linear(ctx, 0, 0, 0, 200, [[0, '#0c1028'], [1, '#2b2448']]);
-  ctx.fillRect(0, 0, 1280, 200);
+  // the night sky, a thin slice between the two buildings — it runs the full height
+  // behind the walls, so the middle of the alley is night-purple, not a black void
+  ctx.fillStyle = linear(ctx, 0, 0, 0, 500, [[0, '#0c1028'], [1, '#332a52']]);
+  ctx.fillRect(0, 0, 1280, 500);
   for (let i = 0; i < 26; i++) ellipse(ctx, 500 + r() * 280, r() * 120, r() + 0.3, r() + 0.3, 'rgba(255,240,220,0.8)');
   // left wall: the diner's brick back
   ctx.fillStyle = '#3a2e34';

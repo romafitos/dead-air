@@ -25,7 +25,7 @@ const params = new URLSearchParams(location.search);
 const shot = params.has('shot') ? applyShot(Number(params.get('shot'))) : null;
 
 let mode = shot ? 'play' : 'title';
-let showNames = shot ? shot.labels : false;
+let showNames = shot ? (Array.isArray(shot.labels) ? new Set(shot.labels) : shot.labels) : false;
 let toast = '';
 let toastLeft = 0;
 let wasOnAir = false;

@@ -13,7 +13,12 @@ export const SHOTS = {
   1: {
     t: 2400,
     pointer: [748, 392],
-    labels: true,
+    // Cover label set only: the booth has 12 hotspots and naming them all piles the
+    // pills over Juno and the mixer ("spare headphones" over "line 2", the office name
+    // clipped at the edge). The rings still show for every hotspot; only these seven
+    // names print, so the cover reads clean at 300 px. The ON AIR sign name is left
+    // out too — the dialogue box covers it anyway.
+    labels: ['mic', 'phone', 'window', 'shelf', 'couch', 'door', 'office'],
     setup() {
       goTo('booth', 'default', false);
       S.x = 640;
