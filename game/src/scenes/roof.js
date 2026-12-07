@@ -7,9 +7,8 @@ import { drawGull } from '../art/cast.js';
 import { flag, give, setFlag, solve, take, remember } from '../core/state.js';
 import { approach, say, run } from '../core/actions.js';
 
-const j = (w) => say('juno', w);
 
-function drawBack(ctx, t) {
+function paintRoofMast(ctx, t) {
   const r = seeded(99);
   ctx.fillStyle = linear(ctx, 0, 0, 0, 460, [[0, '#0c1028'], [0.7, '#2b2448'], [1, '#5a3a5a']]);
   ctx.fillRect(0, 0, 1280, 460);
@@ -201,7 +200,9 @@ export const roof = {
   floor: [[200, 520], [1260, 520], [1260, 636], [60, 636]],
   depth: { far: 500, near: 640 },
   entries: { default: [160, 580, 1], hallway: [160, 580, 1] },
-  drawBack,
+  drawBack: paintRoofMast,
   spots,
   actors,
 };
+
+const j = (w) => say('juno', w);

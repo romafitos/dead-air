@@ -37,4 +37,5 @@ export const VOICE = {
   gull: '#e8e8e8',
   cat: '#e8c890',
   radio: '#3fd0c0',
+  pell: '#f0c43a',
 };

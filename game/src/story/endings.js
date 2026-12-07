@@ -1,9 +1,11 @@
-// The four endings: once WKND is back on air, Juno chooses what Elm Street hears at 3:00.
+// The five endings: once WKND is back on air, Juno chooses what Elm Street hears at 3:00.
 // Each ending plays the neighbours' call-ins from what they remember, then shows its card.
 // The song ending changes if the diner jukebox plays again; the honest ending changes if
-// Juno read the buyers' letter; the licence ending needs the station licence in hand.
+// Juno read the buyers' letter; the licence ending needs the station licence in hand; the harbour bells ending
+// needs the pier bell rung and Teo's tide table, and brings the fleet home out of the fog.
+// Every ending then walks Juno down to Pier 9 at dawn for the finale.
 
-import { S, has, setFlag } from '../core/state.js';
+import { S, flag, has, remembers, setFlag } from '../core/state.js';
 import { enqueue, say, run, wait } from '../core/actions.js';
 import { openMenu } from '../ui/dialogue.js';
 import { slowBoats } from '../audio/radio.js';
@@ -25,6 +27,10 @@ export const ENDINGS = {
   licence: {
     title: 'The Licence Hour',
     blurb: 'Juno reads the station licence on air, number by number, and tells the buyers\' lawyer — live — that WKND 88.1 is ours by law. The lawyer calls in, and concedes.',
+  },
+  bells: {
+    title: 'Two Bells for Home',
+    blurb: 'Juno rings Teo\'s pier bell into the microphone, twice, then plays the song. Out in the fog, six wheelhouse radios hear it, and six boats turn for Pier 9.',
   },
 };
 
@@ -54,6 +60,10 @@ export function endingAfter(id) {
     if (S.memory.some((m) => m.who === 'ines' && m.what === 'licence')) lines.push('Mrs. Ines falls asleep to the licence number, like a lullaby, and sleeps through till morning.');
     if (S.memory.some((m) => m.who === 'dex' && m.what === 'licence')) lines.push('Dex radios it down Route 9: the licence is safe, and so is the whole highway.');
   }
+  if (id === 'bells') {
+    lines.push('By dawn all six boats are tied up at Pier 9, and nobody on Elm Street sells a frequency to anybody.');
+    if (remembers('pell', 'band')) lines.push('Pell counts in "Slow Boats" on an upturned crate. The Harbor Four plays again, three of them, badly.');
+  }
   return lines;
 }
 
@@ -62,6 +72,7 @@ export function openBroadcast() {
   if (has('record')) opts.push({ text: 'Play "Slow Boats" for Mags, at three, like Teo did.', pick: () => broadcast('song') });
   if (has('logpage')) opts.push({ text: 'Read Teo\'s last log entry on air.', pick: () => broadcast('log') });
   opts.push({ text: 'Tell Elm Street the truth about the sale.', pick: () => broadcast('honest') });
+  if (flag('bellRung') && has('tidetable')) opts.push({ text: 'Ring Teo\'s two bells on air, then the song — bring the fleet home.', pick: () => broadcast('bells') });
   if (has('licence')) opts.push({ text: 'Read the station licence on air — WKND 88.1 is ours, by law.', pick: () => broadcast('licence') });
   openMenu('3:00 AM — what goes out on 88.1?', opts);
 }
@@ -72,8 +83,10 @@ function broadcast(id) {
     log: ['juno', 'This is WKND 88.1. I want to read you something an engineer wrote here, on his last night.'],
     honest: ['juno', 'This is WKND 88.1. Elm Street, you should know what nearly happened tonight.'],
     licence: ['juno', 'This is WKND 88.1. Before anything else tonight, I am going to read you a document. Licence number WKND-1974-0881, held by this station, in my hand.'],
+    bells: ['juno', 'This is WKND 88.1, three o\'clock, and this is for every wheelhouse out in the fog. Two bells, like Teo rang them. Then the song.'],
   }[id];
-  if (id === 'song') slowBoats();
+  if (id === 'song' || id === 'bells') slowBoats();
+  if (id === 'bells') enqueue(say('radio', '— dong... dong —', 2000), say('pell', 'Pier 9 calling 88.1 — I have one light, two... four... all six turning in!', 4200));
   enqueue(say(intro[0], intro[1], 4200), wait(400), say('radio', '— the phone lines light up —', 1800));
   if (id === 'song' && S.flags.jukeFixed) enqueue(say('mags', 'And in the Owl Diner, my own jukebox is singing it back. Side B, honey. Side B.', 4200));
   if (id === 'honest' && S.flags.letterTaken) enqueue(say('juno', 'Forty thousand dollars. Demolition at dawn. That is what they offered for forty years of nights.', 4200));

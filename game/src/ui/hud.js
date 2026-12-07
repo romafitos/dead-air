@@ -63,7 +63,7 @@ export function drawHud(ctx, t, sceneTitle, hx, hy, toast) {
   text(ctx, sceneTitle.toUpperCase(), 24, 682, { size: 17, color: PAL.amber, weight: 'bold', font: FONT.sans });
   text(ctx, clockText(), 24, 724, { size: 40, color: PAL.cream, weight: 'bold', font: FONT.mono });
   text(ctx, 'sign-off at 3:00', 26, 750, { size: 15, color: '#9a8f7a', font: FONT.sans });
-  const solvedText = `${S.solved.length} / 26 story puzzles`;
+  const solvedText = `${S.solved.length} / 31 story puzzles`;
   text(ctx, solvedText, 26, 772, { size: 15, color: '#9a8f7a', font: FONT.sans });
   const memoryText = `${S.memory.length} ${S.memory.length === 1 ? 'memory' : 'memories'} the town keeps`;
   text(ctx, memoryText, 26, 792, { size: 13, color: '#6a5f7a', font: FONT.sans });

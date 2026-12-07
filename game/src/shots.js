@@ -1,7 +1,7 @@
 // Screenshot set-ups: ?shot=1..4 puts the night in a chosen moment, so every screenshot is a
 // real render of the game's own code in four different moods. Shot 1 is the cover: Juno big in
 // frame, the ON AIR sign, a dialogue line and two objects in the strip. Shot 2 catches her
-// mid-stride, arriving in the hallway. Shot 4 shows the new alley and its cat.
+// mid-stride, arriving in the hallway. Shot 4 is the finale: dawn on Pier 9.
 
 import { S, give, remember, resetState, setFlag } from './core/state.js';
 import { goTo } from './core/rooms.js';
@@ -76,20 +76,26 @@ export const SHOTS = {
     },
   },
   4: {
-    t: 11700,
-    pointer: [810, 400],
-    labels: true,
+    // The finale: dawn on Pier 9 after the Two Bells ending, the fleet home, Pell, Mags and
+    // Rudy on the pier because each of them remembers what Juno did tonight.
+    t: 14300,
+    pointer: [1010, 420],
+    labels: ['pell', 'mags', 'rudy'],
     setup() {
-      goTo('alley', 'default', false);
-      S.x = 560;
-      S.y = 585;
+      ['onAir', 'bellRung', 'seatOpen', 'dinghyIn', 'hookTaken', 'rudyAwake', 'jukeFixed', 'ended', 'dawn'].forEach((f) => setFlag(f));
+      ['record', 'tidetable', 'licence', 'photo'].forEach(give);
+      remember('mags', 'photo');
+      remember('rudy', 'coffee');
+      remember('pell', 'band');
+      remember('pell', 'mags');
+      S.ending = 'bells';
+      goTo('harbour', 'street', false);
+      S.x = 470;
+      S.y = 600;
       S.facing = 1;
-      ['sardines', 'servicekey', 'antcable', 'master'].forEach(give);
-      ['catSeen', 'catFed', 'keyFound', 'dumpsterDone'].forEach((f) => setFlag(f));
-      remember('mags', 'kind');
-      S.solved = ['coin', 'vending', 'light', 'coffee', 'rudy', 'vault', 'record', 'log', 'fuse', 'catalogue', 'cat', 'dumpster'];
-      S.clock = 172;
-      showLine('juno', 'The cat got its sardines. The key was in the drainpipe all along.', 99999);
+      S.solved = Array.from({ length: 31 }, (_, i) => `p${i}`);
+      S.clock = 180;
+      showLine('pell', 'Two bells and the song, at three, like Teo. All six home, Juno. All six.', 99999);
     },
   },
 };

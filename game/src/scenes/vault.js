@@ -7,7 +7,6 @@ import { pointer } from '../core/input.js';
 import { flag, give, has, setFlag, solve } from '../core/state.js';
 import { approach, say, run } from '../core/actions.js';
 
-const j = (w) => say('juno', w);
 
 function shelves(ctx) {
   const r = seeded(31);
@@ -62,7 +61,7 @@ function shelves(ctx) {
   fillPoly(ctx, [[0, 470], [80, 470], [260, 640], [0, 640]], 'rgba(255,220,150,0.18)');
 }
 
-function drawBack(ctx, t) {
+function paintRecordVault(ctx, t) {
   shelves(ctx);
   if (has('torch')) {
     // darkness with a beam cut out around the cursor
@@ -142,7 +141,9 @@ export const vault = {
   floor: [[20, 520], [1260, 520], [1260, 636], [20, 636]],
   depth: { far: 500, near: 640 },
   entries: { default: [120, 590, 1], hallway: [120, 590, 1], library: [660, 560, 1] },
-  drawBack,
+  drawBack: paintRecordVault,
   spots,
   actors: () => [],
 };
+
+const j = (w) => say('juno', w);

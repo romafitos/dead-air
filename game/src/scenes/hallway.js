@@ -8,9 +8,8 @@ import { S, flag, give, has, setFlag, solve, take, remember } from '../core/stat
 import { approach, say, run } from '../core/actions.js';
 import { talkToRudy } from '../story/talk.js';
 
-const j = (w) => say('juno', w);
 
-function drawBack(ctx, t) {
+function paintHallway(ctx, t) {
   ctx.fillStyle = linear(ctx, 0, 0, 0, 470, [[0, '#3b3350'], [1, '#544563']]);
   ctx.fillRect(0, 0, 1280, 470);
   // wainscot and the framed gold records
@@ -216,7 +215,9 @@ export const hallway = {
   floor: [[10, 500], [1270, 500], [1270, 636], [10, 636]],
   depth: { far: 480, near: 640 },
   entries: { default: [640, 590], booth: [90, 590, 1], vault: [605, 540, 1], basement: [820, 540, 1], roof: [980, 540, -1], street: [1180, 590, -1] },
-  drawBack,
+  drawBack: paintHallway,
   spots,
   actors,
 };
+
+const j = (w) => say('juno', w);

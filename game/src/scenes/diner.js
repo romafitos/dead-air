@@ -9,9 +9,8 @@ import { approach, say, run } from '../core/actions.js';
 import { slowBoats } from '../audio/radio.js';
 import { talkToMags } from '../story/talk.js';
 
-const j = (w) => say('juno', w);
 
-function drawBack(ctx, t) {
+function paintOwlDiner(ctx, t) {
   // checkerboard-free: teal walls, cream stripe, warm lamps
   ctx.fillStyle = linear(ctx, 0, 0, 0, 470, [[0, '#1f4a4a'], [1, '#2e6060']]);
   ctx.fillRect(0, 0, 1280, 470);
@@ -161,7 +160,9 @@ export const diner = {
   floor: [[20, 530], [1260, 530], [1260, 636], [20, 636]],
   depth: { far: 510, near: 640 },
   entries: { default: [100, 590, 1], street: [100, 590, 1], alley: [1200, 590, -1] },
-  drawBack,
+  drawBack: paintOwlDiner,
   spots,
   actors,
 };
+
+const j = (w) => say('juno', w);

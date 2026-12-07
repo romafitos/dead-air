@@ -6,7 +6,7 @@ import { FONT, fillRound, line, text, wrapLines } from '../art/draw.js';
 import { PAL } from '../art/palette.js';
 
 // Darker versions of each speaker's voice colour, readable on the notebook's cream paper.
-const INK = { rudy: '#2f5f8a', mags: '#a8422e', ines: '#6a3f8f', dex: '#3d6e2c' };
+const INK = { rudy: '#2f5f8a', mags: '#a8422e', ines: '#6a3f8f', dex: '#3d6e2c', pell: '#8a6a10' };
 
 let open = false;
 
@@ -37,6 +37,7 @@ const JOBS = [
   { text: 'Move the gull off the transmitter', done: () => flag('gullGone') },
   { text: 'Patch a new feed cable in', done: () => flag('feedIn') },
   { text: 'Tighten the 10mm mast clamp', done: () => flag('clampTight') },
+  { text: 'Ring the Pier 9 bell for the fleet in the fog', done: () => flag('bellRung') },
   { text: 'Be ON AIR before 3:00 and choose what goes out', done: () => flag('ended') },
 ];
 
@@ -87,6 +88,17 @@ const PEOPLE = [
     ],
     empty: 'Somebody keeps ringing the payphone outside.',
   },
+  {
+    who: 'pell',
+    name: 'Pell, Pier 9',
+    notes: [
+      ['band', 'I showed him the Harbor Four. He was the drummer.'],
+      ['tide', 'He read me Teo\'s tide table: two bells, then the song.'],
+      ['mags', 'I told him Mags is singing again. Breakfast at the Owl.'],
+      ['rudy', 'I told him Rudy is awake. The harbour owes Rudy a pint.'],
+    ],
+    empty: 'Down the hill at the harbour, watching the fog.',
+  },
 ];
 
 export function drawNotebook(ctx) {
@@ -101,7 +113,7 @@ export function drawNotebook(ctx) {
   }
   text(ctx, 'TONIGHT — before 3:00', 160, 92, { size: 22, color: PAL.wine, weight: 'bold', font: FONT.sans });
   JOBS.forEach((job, i) => {
-    const y = 126 + i * 26;
+    const y = 124 + i * 24;
     const done = job.done();
     ctx.beginPath();
     ctx.rect(162, y - 14, 16, 16);
@@ -131,6 +143,6 @@ export function drawNotebook(ctx) {
     }
     y += 8;
   }
-  text(ctx, `${S.solved.length} of 26 puzzles · ${S.memory.length} memories · press N to close`, 640, 592, { size: 15, color: '#7a6a54', font: FONT.sans, align: 'center' });
+  text(ctx, `${S.solved.length} of 31 puzzles · ${S.memory.length} memories · press N to close`, 640, 592, { size: 15, color: '#7a6a54', font: FONT.sans, align: 'center' });
   text(ctx, 'WKND 88.1 · Elm Street · 2:40 AM · twenty minutes to save the frequency', 640, 606, { size: 12, color: '#9a8a74', font: FONT.sans, align: 'center' });
 }

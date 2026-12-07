@@ -7,9 +7,8 @@ import { pointer } from '../core/input.js';
 import { flag, give, setFlag, solve, take } from '../core/state.js';
 import { approach, say, run } from '../core/actions.js';
 
-const j = (w) => say('juno', w);
 
-function drawBack(ctx, t) {
+function paintBasement(ctx, t) {
   ctx.fillStyle = linear(ctx, 0, 0, 0, 500, [[0, '#1e2a2e'], [1, '#2c3a3a']]);
   ctx.fillRect(0, 0, 1280, 500);
   // brick wall
@@ -136,7 +135,9 @@ export const basement = {
   floor: [[150, 520], [1260, 520], [1260, 636], [150, 636]],
   depth: { far: 500, near: 640 },
   entries: { default: [220, 580, 1], hallway: [220, 580, 1] },
-  drawBack,
+  drawBack: paintBasement,
   spots,
   actors: () => [],
 };
+
+const j = (w) => say('juno', w);

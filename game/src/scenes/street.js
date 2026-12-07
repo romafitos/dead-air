@@ -8,9 +8,8 @@ import { flag } from '../core/state.js';
 import { approach, say, run } from '../core/actions.js';
 import { talkToDex } from '../story/talk.js';
 
-const j = (w) => say('juno', w);
 
-function drawBack(ctx, t) {
+function paintElmStreet(ctx, t) {
   const r = seeded(5);
   ctx.fillStyle = linear(ctx, 0, 0, 0, 420, [[0, '#0d1129'], [1, '#3a2a4e']]);
   ctx.fillRect(0, 0, 1280, 420);
@@ -96,6 +95,10 @@ function drawBack(ctx, t) {
   ellipse(ctx, 340, 560, 18, 18, '#1a1a22');
   ellipse(ctx, 460, 560, 18, 18, '#1a1a22');
   text(ctx, 'HARBOR BAKERY', 380, 528, { size: 13, color: '#5a3a2a', weight: 'bold', font: FONT.sans, align: 'center' });
+  // the harbour road sign: Pier 9 is down the hill, where the fog comes from
+  line(ctx, 60, 630, 60, 520, '#4a4458', 5);
+  fillRound(ctx, 14, 520, 100, 40, 5, '#1f6f73');
+  text(ctx, 'PIER 9 ↓', 64, 547, { size: 17, color: PAL.cream, weight: 'bold', font: FONT.sans, align: 'center' });
 }
 
 function spots() {
@@ -103,6 +106,7 @@ function spots() {
   const at = (id) => list.find((s) => s.id === id);
   list.push({ id: 'station', name: 'WKND hallway', shape: { x: 120, y: 320, w: 120, h: 150 }, at: [180, 520], kind: 'exit', to: 'hallway', dir: -Math.PI / 2 });
   list.push({ id: 'diner', name: 'Owl Diner', shape: { x: 1180, y: 330, w: 80, h: 140 }, at: [1220, 520], kind: 'exit', to: 'diner', dir: -Math.PI / 2 });
+  list.push({ id: 'harbour', name: 'Pier 9 (harbour)', shape: { x: 10, y: 515, w: 110, h: 120 }, at: [90, 600], kind: 'exit', to: 'harbour', dir: Math.PI / 2 });
   list.push({ id: 'alley', name: 'alley', shape: { x: 700, y: 330, w: 70, h: 120 }, at: [735, 520], kind: 'exit', to: 'alley', dir: -Math.PI / 2 });
   list.push({
     id: 'payphone', name: 'payphone', shape: { x: 470, y: 280, w: 70, h: 190 }, at: [505, 515], kind: 'talk',
@@ -152,8 +156,10 @@ export const street = {
   title: 'Elm Street',
   floor: [[60, 490], [1270, 490], [1270, 636], [10, 636]],
   depth: { far: 470, near: 640 },
-  entries: { default: [640, 560], hallway: [190, 540, 1], diner: [1200, 540, -1], alley: [735, 540, 1] },
-  drawBack,
+  entries: { default: [640, 560], hallway: [190, 540, 1], diner: [1200, 540, -1], alley: [735, 540, 1], harbour: [110, 600, 1] },
+  drawBack: paintElmStreet,
   spots,
   actors: () => [],
 };
+
+const j = (w) => say('juno', w);

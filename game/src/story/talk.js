@@ -3,6 +3,7 @@
 // and her song playing again, Mrs. Ines remembers a promise, and Dex remembers being asked for
 // a request and being told the licence is safe. The endings read these memories back on air.
 
+import { pellCallIns } from './pelltalk.js';
 import { S, flag, give, has, remember, remembers, setFlag, solve, solved, take } from '../core/state.js';
 import { enqueue, say, run } from '../core/actions.js';
 import { phoneRing } from '../audio/radio.js';
@@ -251,8 +252,9 @@ export function callIns() {
   if (remembers('dex', 'request')) lines.push(['dex', 'Route 9 just came back to life. Something slow, something with boats. You remembered.']);
   if (remembers('dex', 'licence')) lines.push(['dex', 'All of Route 9 is listening at three. The licence is safe, and so are we.']);
   if (remembers('dex', 'ticket')) lines.push(['dex', 'That 2:30 bus? I passed it on Route 9. The wreckers were already on it. You beat them, Juno.']);
+  lines.push(...pellCallIns());
   return lines;
 }
 
-export const NEIGHBOURS = ['Rudy', 'Mags', 'Mrs. Ines', 'Dex'];
+export const NEIGHBOURS = ['Rudy', 'Mags', 'Mrs. Ines', 'Dex', 'Pell'];
 export const memoryCount = () => S.memory.length;

@@ -8,9 +8,8 @@ import { drawCat } from '../art/cast.js';
 import { flag, give, setFlag, solve } from '../core/state.js';
 import { approach, say, run } from '../core/actions.js';
 
-const j = (w) => say('juno', w);
 
-function drawBack(ctx, t) {
+function paintBackAlley(ctx, t) {
   const r = seeded(41);
   // the night sky, a thin slice between the two buildings — it runs the full height
   // behind the walls, so the middle of the alley is night-purple, not a black void
@@ -170,7 +169,9 @@ export const alley = {
   floor: [[60, 520], [1220, 520], [1220, 636], [60, 636]],
   depth: { far: 500, near: 640 },
   entries: { default: [640, 590], diner: [170, 590, 1], street: [360, 590, 1], office: [1150, 590, -1] },
-  drawBack,
+  drawBack: paintBackAlley,
   spots,
   actors,
 };
+
+const j = (w) => say('juno', w);

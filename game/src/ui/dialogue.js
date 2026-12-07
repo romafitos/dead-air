@@ -3,8 +3,9 @@
 
 import { VOICE } from '../art/palette.js';
 import { FONT, fillRound, text, wrapLines } from '../art/draw.js';
+import { drawPortrait } from './portraits.js';
 
-const NAMES = { juno: 'JUNO', rudy: 'RUDY', mags: 'MAGS', ines: 'MRS. INES (line 2)', dex: 'DEX (payphone)', gull: 'THE GULL', cat: 'THE ALLEY CAT', radio: 'WKND 88.1' };
+const NAMES = { juno: 'JUNO', rudy: 'RUDY', mags: 'MAGS', ines: 'MRS. INES (line 2)', dex: 'DEX (payphone)', gull: 'THE GULL', cat: 'THE ALLEY CAT', radio: 'WKND 88.1', pell: 'PELL (Pier 9)' };
 
 let line = null;
 let menu = null;
@@ -51,17 +52,19 @@ export function clickMenu(x, y) {
   return true;
 }
 
-export function drawLine(ctx) {
+/** The spoken line: the speaker's portrait on the left, their name in their colour, the words. */
+export function drawLine(ctx, t = 0) {
   if (!line) return;
-  ctx.font = `bold 27px ${FONT.serif}`;
-  const lines = wrapLines(ctx, line.words, 980);
-  const h = 54 + lines.length * 34;
-  fillRound(ctx, 120, 18, 1040, h, 14, 'rgba(14, 10, 22, 0.86)');
+  ctx.font = `bold 28px ${FONT.serif}`;
+  const lines = wrapLines(ctx, line.words, 860);
+  const h = Math.max(132, 56 + lines.length * 35);
+  fillRound(ctx, 100, 16, 1080, h, 14, 'rgba(14, 10, 22, 0.88)');
   ctx.strokeStyle = VOICE[line.who] ?? '#fff';
   ctx.lineWidth = 2;
   ctx.stroke();
-  text(ctx, NAMES[line.who] ?? line.who.toUpperCase(), 150, 50, { size: 18, color: VOICE[line.who] ?? '#fff', weight: 'bold', font: FONT.sans });
-  lines.forEach((l, i) => text(ctx, l, 150, 86 + i * 34, { size: 27, color: '#fbf1dc', weight: 'bold' }));
+  drawPortrait(ctx, line.who, 114, 30, 104, t);
+  text(ctx, NAMES[line.who] ?? line.who.toUpperCase(), 240, 50, { size: 19, color: VOICE[line.who] ?? '#fff', weight: 'bold', font: FONT.sans });
+  lines.forEach((l, i) => text(ctx, l, 240, 88 + i * 35, { size: 28, color: '#fbf1dc', weight: 'bold' }));
 }
 
 export function drawMenu(ctx, hoverX, hoverY) {

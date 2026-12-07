@@ -1,4 +1,4 @@
-// Room registry and room changes: the ten painted rooms of WKND 88.1 and Elm Street.
+// Room registry and room changes: the eleven painted rooms of WKND 88.1, Elm Street and Pier 9.
 
 import { S, saveGame } from './state.js';
 import { setFloor } from './walk.js';
@@ -13,8 +13,9 @@ import { diner } from '../scenes/diner.js';
 import { library } from '../scenes/library.js';
 import { office } from '../scenes/office.js';
 import { alley } from '../scenes/alley.js';
+import { harbour } from '../scenes/harbour.js';
 
-export const ROOMS = { booth, hallway, vault, basement, roof, street, diner, library, office, alley };
+export const ROOMS = { booth, hallway, vault, basement, roof, street, diner, library, office, alley, harbour };
 
 let fade = 0;
 

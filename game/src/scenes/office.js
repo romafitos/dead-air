@@ -7,9 +7,8 @@ import { ellipse, fillPoly, fillRound, glow, line, linear, text, FONT } from '..
 import { flag, give, setFlag, solve } from '../core/state.js';
 import { approach, say, run } from '../core/actions.js';
 
-const j = (w) => say('juno', w);
 
-function drawBack(ctx, t) {
+function paintManagerOffice(ctx, t) {
   ctx.fillStyle = linear(ctx, 0, 0, 0, 470, [[0, '#2e2a40'], [1, '#463a52']]);
   ctx.fillRect(0, 0, 1280, 470);
   // the window over Elm Street, the diner neon glowing back
@@ -191,7 +190,9 @@ export const office = {
   floor: [[20, 520], [1260, 520], [1260, 636], [20, 636]],
   depth: { far: 500, near: 640 },
   entries: { default: [200, 590, 1], booth: [90, 590, 1], alley: [1160, 590, -1] },
-  drawBack,
+  drawBack: paintManagerOffice,
   spots,
   actors: () => [],
 };
+
+const j = (w) => say('juno', w);

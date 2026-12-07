@@ -73,6 +73,6 @@ export function drawEnding(ctx, t) {
   after.slice(0, calls.length >= 6 ? 1 : 2).forEach((line, i) => {
     text(ctx, line.length > 86 ? `${line.slice(0, 84)}…` : line, 640, ay + i * 28, { size: 20, color: '#c9bfa8', align: 'center' });
   });
-  text(ctx, `${S.solved.length} puzzles · ${S.memory.length} memories · ending ${Object.keys(ENDINGS).indexOf(S.ending) + 1} of 4`, 640, 680, { size: 20, color: '#9a8f7a', font: FONT.sans, align: 'center' });
-  text(ctx, 'Click to play the night again', 640, 730, { size: 22, color: PAL.teal, weight: 'bold', font: FONT.sans, align: 'center' });
+  text(ctx, `${S.solved.length} puzzles · ${S.memory.length} memories · ending ${Object.keys(ENDINGS).indexOf(S.ending) + 1} of 5`, 640, 680, { size: 20, color: '#9a8f7a', font: FONT.sans, align: 'center' });
+  text(ctx, 'Click to walk down to Pier 9 for the dawn', 640, 730, { size: 22, color: PAL.teal, weight: 'bold', font: FONT.sans, align: 'center' });
 }

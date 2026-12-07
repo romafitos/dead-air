@@ -8,9 +8,8 @@ import { approach, say } from '../core/actions.js';
 import { talkToInes } from '../story/talk.js';
 import { openBroadcast } from '../story/endings.js';
 
-const j = (w) => say('juno', w);
 
-function drawBack(ctx, t) {
+function paintStudioB(ctx, t) {
   // wall: deep plum with acoustic foam tiles
   ctx.fillStyle = linear(ctx, 0, 0, 0, 500, [[0, '#2a2142'], [1, '#3d2c55']]);
   ctx.fillRect(0, 0, 1280, 500);
@@ -216,7 +215,9 @@ export const booth = {
   floor: [[20, 520], [1270, 520], [1270, 636], [20, 636]],
   depth: { far: 500, near: 640 },
   entries: { default: [560, 580, 1], hallway: [1180, 580, -1], office: [100, 580, 1] },
-  drawBack,
+  drawBack: paintStudioB,
   spots,
   actors: () => [],
 };
+
+const j = (w) => say('juno', w);

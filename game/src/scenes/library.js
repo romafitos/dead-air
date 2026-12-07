@@ -8,9 +8,8 @@ import { flag, give, has, setFlag, solve, solved } from '../core/state.js';
 import { approach, say, run } from '../core/actions.js';
 import { openMenu } from '../ui/dialogue.js';
 
-const j = (w) => say('juno', w);
 
-function drawBack(ctx, t) {
+function paintTeoArchive(ctx, t) {
   const r = seeded(23);
   ctx.fillStyle = linear(ctx, 0, 0, 0, 470, [[0, '#3a2e28'], [1, '#54402e']]);
   ctx.fillRect(0, 0, 1280, 470);
@@ -153,7 +152,9 @@ export const library = {
   floor: [[20, 520], [1260, 520], [1260, 636], [20, 636]],
   depth: { far: 500, near: 640 },
   entries: { default: [120, 590, 1], vault: [120, 590, 1] },
-  drawBack,
+  drawBack: paintTeoArchive,
   spots,
   actors: () => [],
 };
+
+const j = (w) => say('juno', w);

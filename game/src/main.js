@@ -8,7 +8,7 @@ import { cursorFor, handleClick } from './core/interact.js';
 import { drawEnding, drawHotspotMarkers, drawTitle } from './ui/overlays.js';
 import { nextHint } from './story/hints.js';
 import { drawJuno } from './art/juno.js';
-import { S, flag, hasSave, loadGame, resetState, saveGame } from './core/state.js';
+import { S, flag, hasSave, loadGame, resetState, saveGame, setFlag } from './core/state.js';
 import { bindInput, onClick, onKey, pointer } from './core/input.js';
 import { updateActions, busy } from './core/actions.js';
 import { isWalking, walkPhase, depthScale } from './core/walk.js';
@@ -67,9 +67,10 @@ onClick((x, y, look) => {
     return;
   }
   if (mode === 'ending') {
-    resetState();
-    goTo('booth', 'default', false);
-    mode = 'title';
+    // the finale: every ending walks Juno down to Pier 9, where the fleet comes home at dawn
+    setFlag('dawn');
+    goTo('harbour', 'street', false);
+    mode = 'play';
     return;
   }
   blip(look ? 440 : 660);
@@ -108,7 +109,12 @@ function frame(now) {
       onAirChord();
     }
   }
-  if (flag('ended') && mode === 'play' && !busy() && !lineActive()) mode = 'ending';
+  if (flag('ended') && !flag('dawn') && mode === 'play' && !busy() && !lineActive()) mode = 'ending';
+  if (flag('again') && mode === 'play' && !busy() && !lineActive()) {
+    resetState();
+    goTo('booth', 'default', false);
+    mode = 'title';
+  }
   toastLeft -= dt;
 
   const r = room();
@@ -121,7 +127,7 @@ function frame(now) {
   r.drawFront?.(ctx, t);
   if (mode !== 'title') drawHotspotMarkers(ctx, r.spots(), t, showNames);
   drawFade(ctx, shot ? 1e6 : dt);
-  drawLine(ctx);
+  drawLine(ctx, t);
   drawMenu(ctx, pointer.x, pointer.y);
   drawHud(ctx, t, r.title, pointer.x, pointer.y, toastLeft > 0 ? toast : '');
   if (mode === 'play') drawNotebook(ctx);

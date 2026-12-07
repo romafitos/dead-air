@@ -1,4 +1,4 @@
-// The twenty-five things Juno can carry: each has a name, a look line, and a flat-vector icon drawn
+// The twenty-eight things Juno can carry: each has a name, a look line, and a flat-vector icon drawn
 // in a square of the given size so the inventory strip reads at a glance.
 
 import { PAL } from './palette.js';
@@ -29,6 +29,9 @@ export const ITEMS = {
   sardines: { name: 'tin of sardines', look: 'Mags\'s sardines, for the alley cat. "Feed him and he will show you things," she said.' },
   antcable: { name: 'antenna cable', look: 'The old rooftop antenna cable, coiled and dry. It still carries a signal.' },
   servicekey: { name: 'service key', look: 'Teo\'s spare service key, on a string. The cat found it in the drainpipe.' },
+  boathook: { name: 'boathook', look: 'Two metres of ash pole with a brass hook. Property of Pier 9, says the burned-in stamp.' },
+  clapper: { name: 'bell clapper', look: 'The pier bell\'s clapper, wrapped in oilcloth by somebody who meant to keep it safe.' },
+  tidetable: { name: 'Teo\'s tide table', look: 'Tides for the week, in Teo\'s pencil. At 3:00 AM, every night: "two bells, then the song."' },
   ticket: { name: 'bus ticket', look: 'One way, 2:30 to the city, for tonight. The manager left on the last bus out.' },
 };
 
@@ -254,5 +257,25 @@ const ICONS = {
     ctx.fillStyle = '#2e2420';
     ctx.font = '9px Verdana';
     ctx.fillText('ONE WAY', 35, 46);
+  },
+  boathook(ctx) {
+    line(ctx, 12, 60, 54, 14, '#a8865a', 6);
+    line(ctx, 54, 14, 62, 6, PAL.steelLite, 4);
+    line(ctx, 54, 14, 64, 20, PAL.steelLite, 4);
+  },
+  clapper(ctx) {
+    line(ctx, 35, 8, 35, 40, '#6a4a20', 5);
+    ellipse(ctx, 35, 48, 12, 12, '#8a6a30');
+    ellipse(ctx, 31, 44, 4, 4, '#c8a050');
+  },
+  tidetable(ctx) {
+    fillRound(ctx, 12, 12, 46, 48, 3, PAL.paper);
+    for (let k = 0; k < 4; k++) line(ctx, 18, 22 + k * 9, 52, 22 + k * 9, '#7a6a52', 1.5);
+    ctx.beginPath();
+    ctx.moveTo(16, 54);
+    for (let x = 16; x <= 54; x += 2) ctx.lineTo(x, 50 - Math.sin(x / 5) * 4);
+    ctx.strokeStyle = PAL.tealDeep;
+    ctx.lineWidth = 2;
+    ctx.stroke();
   },
 };

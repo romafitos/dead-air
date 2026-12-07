@@ -34,6 +34,10 @@ const STEPS = [
   { done: () => has('cable') || flag('feedIn'), nudge: 'Bare copper in the basement; gaffer on Rudy\'s cart.', plain: 'Take the copper wire and the gaffer tape, then combine them.' },
   { done: () => flag('feedIn'), nudge: 'The old feed is chewed through.', plain: 'Use the patched cable on the transmitter box.' },
   { done: () => flag('clampTight'), nudge: 'Teo\'s log: "Feed clamp loose again. 10mm."', plain: 'Take the wrench from Teo\'s toolbox and use it on the mast clamp.' },
+  { done: () => (S.visits.harbour ?? 0) > 0, nudge: 'The bakery van says HARBOR. Elm Street runs downhill to the sea.', plain: 'Take the PIER 9 sign at the bottom left of Elm Street down to the harbour.' },
+  { done: () => flag('dinghyIn'), nudge: 'Teo\'s dinghy is drifting just out of reach. The net shed has a long arm.', plain: 'Take the boathook from the net shed and use it on the dinghy MARGUERITE.' },
+  { done: () => flag('seatOpen'), nudge: 'A padlock shaped like a little boat. You have carried that shape all night.', plain: 'Use the roof key on the dinghy\'s seat locker.' },
+  { done: () => flag('bellRung'), nudge: 'A bell with no clapper, a clapper with no bell.', plain: 'Use the bell clapper on the pier bell.' },
   { done: () => flag('ended'), nudge: 'You\'re on air. The microphone is waiting.', plain: 'Go back to Studio B and use the microphone.' },
 ];
 
