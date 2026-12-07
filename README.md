@@ -9,7 +9,7 @@ signal dies. If the station is still silent at the 3:00 sign-off, the licence la
 buyers get the frequency. Juno Vale, the night host, has twenty minutes, a ring of keys and an
 empty mug.
 
-**10 rooms · 4 neighbours who remember · 25 items · 26 story puzzles · 4 endings**
+**11 rooms · 5 neighbours who remember · 28 items · 31 story puzzles · 5 endings · a dawn finale on Pier 9**
 
 - **Rooms:** Studio B, the hallway, Teo's record vault, the archive annex, the manager's office,
   the basement, the roof, Elm Street, the Owl Diner and the alley behind it.
